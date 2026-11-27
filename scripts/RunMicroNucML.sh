@@ -3,7 +3,7 @@
 source env/bin/activate
 
 # Declare variables. At minimum, users need to pass the input directory and the desired output location for the json
-src={$1}_Processed
+src={$1}
 dst={$2}
 
 outpath=$(dirname "$2")
