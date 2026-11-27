@@ -21,8 +21,7 @@ pred['totalnuc'] = [len(x['coord']) for x in pred['nuclei']]
 pred['totalmn'] = [len(x['coord']) for x in pred['micronuclei']]
 pred['mnpernuc'] = np.where( pred['totalnuc'] > 0, pred['totalmn'] / pred['totalnuc'], np.nan )
 
-# Extract the indexed "parent" nucleus, identified in close proximity to the segmented MN. 
-# Users who wish to skip these steps, may comment (#) these lines of code out.
+# Extracting the indexed "parent" nucleus, identified in close proximity to the segmented MN. 
 pred['parentcounter'] = None
 
 for idx, row in pred.iterrows():
@@ -32,6 +31,7 @@ for idx, row in pred.iterrows():
         pred.loc[idx, 'MEANparentcountperMN'] = np.mean(list(Counter(row.micronuclei['parent']).values()))
         pred.loc[idx, 'MEANmnarea'] = np.mean(row.micronuclei['area'])
 
+        # pulling out the aspect ratio of the MN
         grab= []
         for i in row.micronuclei['bbox']:
             w = i[2] - i[0]
@@ -42,6 +42,7 @@ for idx, row in pred.iterrows():
                 grab.append(h/w)
         pred.loc[idx, 'MEANmnshape'] = np.mean(grab)
 
+        # pulling out the relative area (in px) between the MN and its parent nuclei
         grab2 = []
         for j in range(len(row.micronuclei['parent'])):
             parentindex = row.micronuclei['parent'][j]

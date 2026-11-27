@@ -12,7 +12,7 @@ ext = str(argv[2])
 # the xtop-left,ytop-left and xbottom-right,ybottom-right coordinates
 box = (int(argv[3]), int(argv[4]), int(argv[5]) , int(argv[6]))
 
-# we loop through all the original files, make the Processed directory, crop the images, and save
+# we loop through all the original files, make the _Processed directory, crop the images, and save
 for f in glob.glob(path + f"/**/*.{ext}", recursive=True):
 	processed_dir = os.path.join(os.path.dirname(f)+"_Processed")
 	os.makedirs(processed_dir, exist_ok=True)

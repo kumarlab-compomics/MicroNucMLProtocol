@@ -26,13 +26,14 @@ img_path = str(argv[2])
 crop_x_start, crop_y_start = int(argv[3]), int(argv[4])
 crop_x_end, crop_y_end = int(argv[5]), int(argv[6])
 
+# Plotting the input image using the cropping coordinates
 fig, ax = plt.subplots(nrows=1, ncols=1, figsize=(15,15))
 img = plt.imread(img_path)
 ax.imshow(img)
-
 ax.set_xlim(crop_x_start, crop_x_end)
-ax.set_ylim(crop_y_end, crop_y_start)  # Important: keep image y-axis orientation
+ax.set_ylim(crop_y_end, crop_y_start)
 
+# Loop through all the predicted MN, to identify those that fall within the cropping coordinates. Plot these in white
 for i in final[final['image'].str.contains(os.path.basename(img_path))]['micronuclei'].iloc[0]['bbox']:
     xmin, ymin, xmax, ymax = i
 
@@ -43,12 +44,12 @@ for i in final[final['image'].str.contains(os.path.basename(img_path))]['micronu
     xmin, ymin, w, h = cropping([xmin, xmax, ymin, ymax], [crop_x_start, crop_x_end, crop_y_start, crop_y_end])
     box = patches.Rectangle((xmin, ymin), w,h,edgecolor='white',facecolor='none',linewidth=2)
     ax.add_patch(box)
-    
+
+# Repeat the above using the nuclei. Plotting in cyan  
 for i in final[final['image'].str.contains(os.path.basename(img_path))]['nuclei'].iloc[0]['bbox']:
     xmin, ymin, h, w = i
     xmax, ymax = xmin+h, ymin+w
 
-    # Skip boxes outside the displayed region
     if xmax < crop_x_start or ymax < crop_y_start or xmin > crop_x_end or ymin > crop_y_end:
         continue
         
