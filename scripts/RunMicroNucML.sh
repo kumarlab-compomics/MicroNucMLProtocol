@@ -6,6 +6,7 @@ source env/bin/activate
 src={$1}
 dst={$2}
 
+# creating a directory to store the output json
 outpath=$(dirname "$2")
 mkdir $outpath
 
